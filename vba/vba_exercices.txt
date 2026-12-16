@@ -1,0 +1,315 @@
+' EXERCICES VBA - toutes les versions, pretes a copier-coller
+
+'======================================================================
+' EXERCICE 1 - MODULE DE LA FEUILLE (double-clic sur Feuil1)
+'======================================================================
+
+' ---------- Exercice 1 - Version 1 ----------
+' Code A (couleur)
+Private Sub Worksheet_Change(ByVal Target As Range)
+    If Target.Column = 2 Then
+        Target.Interior.Color = RGB(255, 165, 0)
+        Application.Wait Now + TimeValue("00:00:01")
+        Target.Interior.ColorIndex = xlNone
+    End If
+End Sub
+
+' Code B (cellule precise)
+Private Sub Worksheet_SelectionChange(ByVal Target As Range)
+    If Target.Address = "$A$5" Then
+        Application.EnableEvents = False
+        Target.ClearContents
+        Application.EnableEvents = True
+    End If
+End Sub
+
+' ---------- Exercice 1 - Version 2 ----------
+' Code A (couleur)
+Private Sub Worksheet_SelectionChange(ByVal Target As Range)
+    If Target.Column = 4 And Target.Value = "Ok" Then
+        Target.Interior.Color = vbGreen
+        Application.Wait Now + TimeValue("00:00:01")
+        Target.Interior.Color = vbYellow
+    End If
+End Sub
+
+' Code B (cellule precise)
+Private Sub Worksheet_Change(ByVal Target As Range)
+    If Target.Address = "$A$6" Then
+        Application.EnableEvents = False
+        Target.Value = Date
+        Application.EnableEvents = True
+    End If
+End Sub
+
+'======================================================================
+' EXERCICE 2 - FORMULAIRE (UserForm)
+'======================================================================
+
+' ---------- Exercice 2 - Version 1 ----------
+' --- MODULE STANDARD (Insertion > Module) ---
+Sub Bouton1_Cliquer()
+    UserForm1.Show
+End Sub
+
+' --- CODE DE USERFORM1 (clic droit sur UserForm1 > Code) ---
+Dim prix As Double
+
+Private Sub UserForm_Initialize()
+    ComboBox1.RowSource = "M2:M5"
+    ComboBox1.Value = "Indiana Jones"
+End Sub
+
+Private Sub Calcul()
+    If ComboBox1.ListIndex < 0 Then Exit Sub
+    If ComboBox1.Value = "James Bond" Then
+        CheckBox2.Value = False
+        CheckBox2.Enabled = False
+    Else
+        CheckBox2.Enabled = True
+    End If
+    prix = Cells(ComboBox1.ListIndex + 2, "N").Value
+    If CheckBox1.Value = True Then prix = prix + 3
+    If CheckBox2.Value = True Then prix = prix + 5
+    Label1.Caption = prix & " €"
+End Sub
+
+Private Sub ComboBox1_Change()
+    Call Calcul
+End Sub
+
+Private Sub CheckBox1_Click()
+    Call Calcul
+End Sub
+
+Private Sub CheckBox2_Click()
+    Call Calcul
+End Sub
+
+Private Sub CommandButton1_Click()
+    Call Calcul
+    Range("C12").Value = ComboBox1.Value
+    Range("C13").Value = IIf(CheckBox1.Value, "oui", "non")
+    Range("C14").Value = IIf(CheckBox2.Value, "oui", "non")
+    Range("C16").Value = prix
+End Sub
+
+Private Sub CommandButton2_Click()
+    Unload Me
+End Sub
+
+' ---------- Exercice 2 - Version 2 ----------
+' --- MODULE STANDARD (Insertion > Module) ---
+Sub Bouton1_Cliquer()
+    UserForm1.Show
+End Sub
+
+' --- CODE DE USERFORM1 (clic droit sur UserForm1 > Code) ---
+Dim prix As Double
+
+Private Sub UserForm_Initialize()
+    ComboBox1.RowSource = "M2:M10"
+    ComboBox1.Value = "Menu Dégustation"
+End Sub
+
+Private Sub Calcul()
+    If ComboBox1.ListIndex < 0 Then Exit Sub
+    If ComboBox1.Value <> "Menu Dégustation" Then
+        CheckBox2.Value = False
+        CheckBox2.Enabled = False
+    Else
+        CheckBox2.Enabled = True
+    End If
+    prix = Cells(ComboBox1.ListIndex + 2, "N").Value
+    If CheckBox1.Value = True Then prix = prix + 4
+    If CheckBox2.Value = True Then prix = prix + 15
+    Label1.Caption = prix & " €"
+End Sub
+
+Private Sub ComboBox1_Change()
+    Call Calcul
+End Sub
+
+Private Sub CheckBox1_Click()
+    Call Calcul
+End Sub
+
+Private Sub CheckBox2_Click()
+    Call Calcul
+End Sub
+
+Private Sub CommandButton1_Click()
+    Call Calcul
+    Range("B11").Value = ComboBox1.Value
+    Range("C12").Value = IIf(CheckBox1.Value, 4, "non")
+    Range("C13").Value = IIf(CheckBox2.Value, 15, "non")
+    Range("C14").Value = prix
+End Sub
+
+Private Sub CommandButton2_Click()
+    Unload Me
+End Sub
+
+' ---------- Exercice 2 - Version 3 ----------
+' --- MODULE STANDARD (Insertion > Module) ---
+Sub Bouton1_Cliquer()
+    UserForm1.Show
+End Sub
+
+' --- CODE DE USERFORM1 (clic droit sur UserForm1 > Code) ---
+Dim prix As Double
+
+Private Sub UserForm_Initialize()
+    ComboBox1.RowSource = "L2:L6"
+    ComboBox1.Value = "Double"
+End Sub
+
+Private Sub Calcul()
+    If ComboBox1.ListIndex < 0 Then Exit Sub
+    If ComboBox1.Value = "Rooftop" Then
+        CheckBox1.Value = False
+        CheckBox1.Enabled = False
+    Else
+        CheckBox1.Enabled = True
+    End If
+    prix = Cells(ComboBox1.ListIndex + 2, "M").Value
+    If CheckBox1.Value = True Then prix = prix + 12
+    If CheckBox2.Value = True Then prix = prix + 8
+    Label1.Caption = prix & " €"
+End Sub
+
+Private Sub ComboBox1_Change()
+    Call Calcul
+End Sub
+
+Private Sub CheckBox1_Click()
+    Call Calcul
+End Sub
+
+Private Sub CheckBox2_Click()
+    Call Calcul
+End Sub
+
+Private Sub CommandButton1_Click()
+    Call Calcul
+    Range("B11").Value = ComboBox1.Value
+    Range("C12").Value = IIf(CheckBox1.Value, 12, "non")
+    Range("C13").Value = IIf(CheckBox2.Value, 8, "non")
+    Range("C14").Value = prix
+End Sub
+
+Private Sub CommandButton2_Click()
+    Unload Me
+End Sub
+
+'======================================================================
+' EXERCICE 3 - TABLEAUX DYNAMIQUES (module standard)
+'======================================================================
+
+' ---------- Exercice 3 - Version 1 ----------
+' --- MODULE STANDARD (Insertion > Module) ---
+Sub AjouteValeur(ByRef Tableau, Valeur)
+    ReDim Preserve Tableau(UBound(Tableau) + 1)
+    Tableau(UBound(Tableau)) = Valeur
+End Sub
+
+Sub AfficheTableau(ByVal Tableau, Colonne)
+    Dim i As Integer
+    For i = 1 To UBound(Tableau)
+        Cells(i + 1, Colonne).Value = Tableau(i)
+    Next i
+End Sub
+
+Sub Initialisation(ByRef t)
+    Dim i As Integer
+    ReDim t(0)
+    i = 2
+    Do While Cells(i, 7).Value <> ""
+        Call AjouteValeur(t, Cells(i, 7).Value)
+        i = i + 1
+    Loop
+End Sub
+
+Sub PairImpair()
+    Dim t(), i As Integer
+    Call Initialisation(t)
+    Dim Pairs(), Impairs()
+    ReDim Pairs(0), Impairs(0)
+    For i = 1 To UBound(t)
+        If t(i) Mod 2 = 0 Then Call AjouteValeur(Pairs, t(i)) Else Call AjouteValeur(Impairs, t(i))
+    Next i
+    Call AfficheTableau(Pairs, 1)
+    Call AfficheTableau(Impairs, 2)
+End Sub
+
+' ---------- Exercice 3 - Version 2 ----------
+' --- MODULE STANDARD (Insertion > Module) ---
+Sub AjouteValeur(ByRef Tableau, Valeur)
+    ReDim Preserve Tableau(UBound(Tableau) + 1)
+    Tableau(UBound(Tableau)) = Valeur
+End Sub
+
+Sub AfficheTableau(ByVal Tableau, Colonne)
+    Dim i As Integer
+    For i = 1 To UBound(Tableau)
+        Cells(i + 1, Colonne).Value = Tableau(i)
+    Next i
+End Sub
+
+Sub InitTableau(ByRef t)
+    Dim i As Integer
+    ReDim t(0)
+    i = 2
+    Do While Cells(i, 8).Value <> ""
+        Call AjouteValeur(t, Cells(i, 8).Value)
+        i = i + 1
+    Loop
+End Sub
+
+Sub AfficheFrequences()
+    Dim t(), i As Integer
+    Call InitTableau(t)
+    Dim u(10) As Integer
+    For i = 1 To UBound(t)
+        u(t(i)) = u(t(i)) + 1
+    Next i
+    Call AfficheTableau(t, 1)
+    Call AfficheTableau(u, 2)
+End Sub
+
+' ---------- Exercice 3 - Version 3 ----------
+' Attention : la fonction SommeVentes doit exister dans le fichier.
+' --- MODULE STANDARD (Insertion > Module) ---
+Sub AjouteValeur(ByRef Tableau, Valeur)
+    ReDim Preserve Tableau(UBound(Tableau) + 1)
+    Tableau(UBound(Tableau)) = Valeur
+End Sub
+
+Sub AfficheTableau(ByVal Tableau, Colonne)
+    Dim i As Integer
+    For i = 1 To UBound(Tableau)
+        Cells(i + 1, Colonne).Value = Tableau(i)
+    Next i
+End Sub
+
+Sub ListeProduits(ByRef t)
+    Dim i As Integer
+    ReDim t(0)
+    i = 2
+    Do While Cells(i, 7).Value <> ""
+        Call AjouteValeur(t, Cells(i, 7).Value)
+        i = i + 1
+    Loop
+End Sub
+
+Sub Ventes()
+    Dim t(), i As Integer
+    Call ListeProduits(t)
+    Dim Totaux()
+    ReDim Totaux(0)
+    For i = 1 To UBound(t)
+        Call AjouteValeur(Totaux, SommeVentes(t(i)))
+    Next i
+    Call AfficheTableau(t, 1)
+    Call AfficheTableau(Totaux, 2)
+End Sub
